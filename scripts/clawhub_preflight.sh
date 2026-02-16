@@ -26,9 +26,15 @@ else
   warn "ripgrep missing (optional). Install for faster diagnostics."
 fi
 
+if command -v gh >/dev/null 2>&1; then
+  ok "gh CLI available"
+else
+  warn "gh CLI missing. Install if you need GitHub search/repo diagnostics."
+fi
+
 if command -v clawhub >/dev/null 2>&1; then
   if clawhub whoami >/tmp/clawhub_whoami.txt 2>/tmp/clawhub_whoami.err; then
-    ok "authenticated: $(cat /tmp/clawhub_whoami.txt | tail -n 1)"
+    ok "authenticated with clawhub"
   else
     warn "not authenticated. Run: clawhub login --token <clh_token>"
   fi

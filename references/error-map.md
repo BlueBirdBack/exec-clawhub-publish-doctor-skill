@@ -50,7 +50,16 @@ Use this to quickly classify failures before taking action.
 - Standardize on `clawhub`.
 - If needed, reinstall: `npm i -g clawhub --force`
 
-## 7) Non-transient publish failures (permission/moderation/validation)
+## 7) `gh search repos ... --json ...` fails with `Unknown JSON field: nameWithOwner`
+
+**Cause:** GitHub CLI JSON schema mismatch; `nameWithOwner` is not a valid field for this command/version.
+
+**Fix:**
+- Replace `nameWithOwner` with `fullName`
+- Or run schema-aware wrapper:
+  - `bash scripts/gh_search_repos_safe.sh "<query>" <limit>`
+
+## 8) Non-transient publish failures (permission/moderation/validation)
 
 **Symptoms:**
 - Consistent error after retries
